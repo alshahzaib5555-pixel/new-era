@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --gold: #FFD700;
+  --black: #000000;
+  --white: #FFFFFF;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 215, 0, 0.15);
+  --gold-gradient: linear-gradient(135deg, #FFD700 0%, #FFFFFF 100%);
+  --bg-gradient: radial-gradient(circle at top right, rgba(255, 215, 0, 0.05), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.05), transparent 40%);
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none !important;
+    /* Managed by CustomCursor */
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .gradient-text {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Hide scrollbar for cleaner look */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--black);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+  }
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.glass-card:hover {
+  transform: scale(1.02);
+  border-color: var(--gold);
+  box-shadow: 0 10px 40px -10px rgba(255, 215, 0, 0.2);
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.8s ease-out;
+}
+
+.primary-btn {
+  background: var(--gold);
+  color: var(--black);
+  padding: 12px 32px;
+  border-radius: 100px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 1px solid var(--gold);
+}
+
+.primary-btn:hover {
+  background: transparent;
+  color: var(--gold);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.outline-btn {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 12px 32px;
+  border-radius: 100px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+@keyframes infinite-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-infinite-scroll {
+  animation: infinite-scroll 30s linear infinite;
+}
+
+.reveal-on-scroll {
+  transition: all 1s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}

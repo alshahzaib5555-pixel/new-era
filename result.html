@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAKSHYA | Premium Portfolio</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --gold: #FFD700;
+            --black: #000000;
+            --white: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 215, 0, 0.15);
+            --gold-gradient: linear-gradient(135deg, #FFD700 0%, #FFFFFF 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none !important;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at top right, rgba(255, 215, 0, 0.05), transparent 40%),
+                             radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.05), transparent 40%);
+            background-attachment: fixed;
+        }
+
+        .gradient-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .glass-card:hover {
+            transform: scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 10px 40px -10px rgba(255, 215, 0, 0.2);
+        }
+
+        .primary-btn {
+            background: var(--gold);
+            color: var(--black);
+            padding: 12px 32px;
+            border-radius: 100px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+        }
+
+        .primary-btn:hover {
+            background: transparent;
+            color: var(--gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .outline-btn {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 32px;
+            border-radius: 100px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+        }
+
+        .outline-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Hero Canvas */
+        #hero-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            object-fit: cover;
+        }
+
+        .fixed-text-container {
+            position: fixed;
+            bottom: 20vh;
+            right: 5vw;
+            text-align: right;
+            z-index: 10;
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ticker */
+        @keyframes infinite-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .ticker-container {
+            background: var(--gold);
+            padding: 20px 0;
+            transform: rotate(-1.5deg) scale(1.1);
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 100px 0;
+            z-index: 20;
+            position: relative;
+        }
+
+        .ticker-wrapper {
+            display: inline-flex;
+            animation: infinite-scroll 30s linear infinite;
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        #cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.5s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 60px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-dot"></div>
+
+    <header id="main-header">
+        <div class="text-2xl font-black tracking-tighter uppercase">Lakshya<span class="text-[var(--gold)]">.</span></div>
+        <nav class="hidden md:flex gap-12 font-bold text-xs tracking-[0.3em] uppercase opacity-60">
+            <a href="#work" class="hover:text-[var(--gold)] transition-colors">Portfolio</a>
+            <a href="#expertise" class="hover:text-[var(--gold)] transition-colors">Expertise</a>
+            <a href="#experience" class="hover:text-[var(--gold)] transition-colors">Career</a>
+        </nav>
+        <button class="primary-btn !py-2 !px-6">Connect</button>
+    </header>
+
+    <canvas id="hero-canvas"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black pointer-events-none z-[-1]"></div>
+
+    <div class="fixed-text-container">
+        <div id="hero-text" class="space-y-4">
+            <h1 class="text-7xl md:text-9xl font-black uppercase tracking-tighter leading-[0.85]">
+                Lakshya<br><span class="gradient-text">Choudhary</span>
+            </h1>
+            <p class="text-white/40 font-light tracking-[0.2em] uppercase text-sm max-w-md ml-auto">
+                Visionary Crypto Executive • Strategic Growth • Ecosystem Scale
+            </p>
+            <div class="flex gap-4 justify-end mt-8">
+                <button class="primary-btn">Explore Work</button>
+                <button class="outline-btn">Contact</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Space for Hero -->
+    <div style="height: 300vh;"></div>
+
+    <!-- Ticker -->
+    <div class="ticker-container">
+        <div class="ticker-wrapper">
+            <span class="text-black font-black text-4xl mx-12">CRYPTO EXECUTIVE ★ STRATEGIC GROWTH ★ MARKET ANALYSIS ★ BLOCKCHAIN ARCHITECT ★ VISIONARY LEADERSHIP ★ </span>
+            <span class="text-black font-black text-4xl mx-12">CRYPTO EXECUTIVE ★ STRATEGIC GROWTH ★ MARKET ANALYSIS ★ BLOCKCHAIN ARCHITECT ★ VISIONARY LEADERSHIP ★ </span>
+        </div>
+    </div>
+
+    <section id="work" class="py-32 px-12 reveal-on-scroll">
+        <div class="flex justify-between items-end mb-20">
+            <div>
+                <p class="text-[var(--gold)] font-bold tracking-[0.4em] uppercase text-xs mb-4">Latest Ventures</p>
+                <h2 class="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none">Featured<br><span class="gradient-text">Portfolio</span></h2>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card p-1 group overflow-hidden">
+                <div class="h-[400px] overflow-hidden rounded-xl">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-black uppercase tracking-tight">Ethereal Echoes</h3>
+                    <p class="text-white/40 text-xs tracking-widest uppercase mt-2">2024 • Blockchain Design</p>
+                </div>
+            </div>
+            <div class="glass-card p-1 group overflow-hidden">
+                <div class="h-[400px] overflow-hidden rounded-xl">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2670" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-black uppercase tracking-tight">Neon Nexus</h3>
+                    <p class="text-white/40 text-xs tracking-widest uppercase mt-2">2023 • Ecosystem Scale</p>
+                </div>
+            </div>
+            <div class="glass-card p-1 group overflow-hidden">
+                <div class="h-[400px] overflow-hidden rounded-xl">
+                    <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?q=80&w=2655" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-black uppercase tracking-tight">Aura Architecture</h3>
+                    <p class="text-white/40 text-xs tracking-widest uppercase mt-2">2023 • Strategic Growth</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="expertise" class="py-32 px-12 reveal-on-scroll">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-24">
+            <div>
+                <p class="text-[var(--gold)] font-bold tracking-[0.4em] uppercase text-xs mb-4">Core Competencies</p>
+                <h2 class="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-12">Expertise<br><span class="gradient-text">Portfolio</span></h2>
+                
+                <div class="space-y-12">
+                    <div class="group">
+                        <div class="flex justify-between font-bold text-sm tracking-widest mb-4">
+                            <span>STRATEGIC ADVISORY</span>
+                            <span class="text-[var(--gold)]">95%</span>
+                        </div>
+                        <div class="w-full h-[1px] bg-white/10 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-[var(--gold)] to-white" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <div class="flex justify-between font-bold text-sm tracking-widest mb-4">
+                            <span>ECOSYSTEM GROWTH</span>
+                            <span class="text-[var(--gold)]">90%</span>
+                        </div>
+                        <div class="w-full h-[1px] bg-white/10 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-[var(--gold)] to-white" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <div class="flex justify-between font-bold text-sm tracking-widest mb-4">
+                            <span>TOKENOMICS DESIGN</span>
+                            <span class="text-[var(--gold)]">88%</span>
+                        </div>
+                        <div class="w-full h-[1px] bg-white/10 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-[var(--gold)] to-white" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="glass-card p-10">
+                    <h3 class="text-2xl font-black uppercase tracking-tight mb-4">Academic <span class="text-[var(--gold)]">Foundation</span></h3>
+                    <div class="space-y-8">
+                        <div>
+                            <p class="text-[var(--gold)] font-bold text-xs tracking-widest">2018 - 2022</p>
+                            <h4 class="text-xl font-bold mt-1 uppercase">B.Sc. Computer Science</h4>
+                            <p class="text-white/40 text-sm mt-2">Stanford University • Specialized in HCI & Web Systems</p>
+                        </div>
+                        <div>
+                            <p class="text-[var(--gold)] font-bold text-xs tracking-widest">2023</p>
+                            <h4 class="text-xl font-bold mt-1 uppercase">Advanced Web Architecture</h4>
+                            <p class="text-white/40 text-sm mt-2">Mastering enterprise-scale system designs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-32 px-12 border-t border-white/5 text-center">
+        <p class="text-[var(--gold)] tracking-[0.5em] uppercase text-xs font-bold mb-10">Initiate Partnership</p>
+        <h2 class="text-6xl md:text-[10rem] font-black tracking-tighter leading-[0.8] mb-16 uppercase">
+            Leave<br><span class="gradient-text">A Mark</span>
+        </h2>
+        <a href="mailto:hello@lakshya.com" class="text-2xl md:text-5xl font-thin tracking-widest text-white/30 border-b border-white/5 pb-4 hover:text-[var(--gold)] transition-colors">HELLO@LAKSHYA.COM</a>
+        
+        <div class="mt-32 flex flex-col md:flex-row justify-between items-center opacity-40 text-[10px] font-bold tracking-[0.3em] uppercase">
+            <div class="flex gap-12 mb-8 md:mb-0">
+                <a href="#">LinkedIn</a>
+                <a href="#">Twitter</a>
+                <a href="#">GitHub</a>
+            </div>
+            <p>© 2024 LAKSHYA CHOUDHARY • ALL RIGHTS RESERVED</p>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursor-dot');
+        
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.5, ease: 'power2.out' });
+            gsap.to(cursorDot, { x: e.clientX, y: e.clientY, duration: 0.1 });
+        });
+
+        // Interactive Elements Hover
+        const interactables = document.querySelectorAll('button, a, .glass-card');
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                gsap.to(cursor, { scale: 2.5, backgroundColor: 'rgba(255, 215, 0, 0.2)', duration: 0.3 });
+                gsap.to(cursorDot, { scale: 3, duration: 0.3 });
+            });
+            el.addEventListener('mouseleave', () => {
+                gsap.to(cursor, { scale: 1, backgroundColor: 'transparent', duration: 0.3 });
+                gsap.to(cursorDot, { scale: 1, duration: 0.3 });
+            });
+        });
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // Header Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Hero Canvas Logic (Simplified for result.html)
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let frameIndex = 1;
+        const totalFrames = 240;
+        const images = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Load images relatives to the sequence folder in your root
+        function preload() {
+            for (let i = 1; i <= totalFrames; i++) {
+                const img = new Image();
+                // We use relative path to the existing sequence folder
+                img.src = `sequence/s1/ezgif-frame-${String(i).padStart(3, '0')}.jpg`;
+                images.push(img);
+            }
+        }
+        preload();
+
+        function drawFrame(index) {
+            const img = images[index - 1];
+            if (img && img.complete) {
+                const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+                const x = (canvas.width / 2) - (img.width / 2) * scale;
+                const y = (canvas.height / 2) - (img.height / 2) * scale;
+                ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const scrollFraction = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+            const index = Math.min(totalFrames, Math.ceil(scrollFraction * totalFrames) || 1);
+            drawFrame(index);
+        });
+
+        // Initialize first frame
+        images[0].onload = () => drawFrame(1);
+    </script>
+</body>
+</html>
